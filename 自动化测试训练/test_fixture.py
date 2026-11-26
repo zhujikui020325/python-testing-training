@@ -3,9 +3,9 @@ import requests
 
 
 # 1.返回值的魔法：定义 fixture base_url 返回 jsonplaceholder 地址；写一条测试用它 GET f"{base_url}/todos/1"，断言状态码 200。
-@pytest.fixture
-def api_base():
-    return "https://jsonplaceholder.typicode.com"
+# @pytest.fixture
+# def api_base():
+#     return "https://jsonplaceholder.typicode.com"
 
 
 def test_get_posts(api_base):
@@ -58,3 +58,20 @@ def test_get_todo_by_id(api_base, todo_id):
     resp = requests.get(f"{api_base}/todos/{todo_id}")
     assert resp.status_code == 200
     assert resp.json()["id"] == todo_id
+
+
+# 5迁移：fixture 依赖 fixture：定义 fixture api_base 返回 "https://httpbin.org"；再定义 fixture auth_headers，参数列表里写 api_base，返回 {"Authorization": "Bearer test-token-123"}。写一条测试用这两个 fixture 访问 /bearer，断言 authenticated == True。
+@pytest.fixture
+def httpbin_base():
+    return "https://httpbin.org"
+
+
+@pytest.fixture
+def auth_headers(httpbin_base):
+    return {"Authorization": "Bearer test-token-123"}
+
+
+def test_bearer(httpbin_base, auth_headers):
+    resp = requests.get(f"{httpbin_base}/bearer", headers=auth_headers)
+    assert resp.status_code == 200
+    assert resp.json()["authenticated"] == True
