@@ -1,5 +1,6 @@
 import pytest
 import requests
+import allure
 
 
 # 1.登录检查参数化：定义函数 login(username, password)，返回「账号是 admin 且密码是 123456」的布尔结果（第 0004 课的写法）。用 parametrize 写一条测试函数，3 组数据：("admin", "123456", True)、("admin", "000000", False)、("guest", "123456", False)，断言 login 的返回值等于 expected。
@@ -50,6 +51,7 @@ LLM_RESP = {
         "usage",
     ],
 )
+@allure.title("大模型响应形状测试")
 def test_llm_keys(key):
     assert key in LLM_RESP
 
